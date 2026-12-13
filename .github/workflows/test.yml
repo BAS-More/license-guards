@@ -1,0 +1,30 @@
+# Runs license-guards' own tests on every PR and push (Gate 3, project finisher).
+name: test
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Node tests
+        run: node --test scripts/test-validate-licenses.mjs
+      - name: Python tests
+        run: python -m unittest discover -s scripts -p 'test_*.py'
