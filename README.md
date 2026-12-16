@@ -12,7 +12,7 @@ Cross-repo licensing guard rails for BAS-More products. Drops into any repo (Nod
 
 ```bash
 # From the target repo root:
-curl -fsSL https://raw.githubusercontent.com/BAS-More/license-guards/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/BAS-More/license-guards/master/scripts/install.sh | bash
 # Or local symlink during dev:
 ln -s /c/Dev/license-guards/.licensechecker.json .licensechecker.json
 ln -s /c/Dev/license-guards/scripts/check-ee-imports.sh scripts/check-ee-imports.sh
